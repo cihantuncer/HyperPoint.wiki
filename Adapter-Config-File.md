@@ -1,4 +1,3 @@
-## Adapter Config File in The Script Directory
 
 Default VRAM, Encode, Decode and Compute settings are hardcoded in the script for all GPU assignments.<br>
 
