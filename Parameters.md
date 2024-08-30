@@ -22,7 +22,7 @@
 |         | "adapterid:Microsoft:F65D..."  | Specify PGPU by adapter ID(4) (*For removal only*)              |
 |         | "value1","value2","value3"...  | Multiple PGPUs can be defined with comma-separated values(5).   |
 
-### installdrivers.ps1 Parameters
+## installdrivers.ps1 Parameters
 
 | Param   | Argument                       | Description                                                     |
 |---------|--------------------------------|-----------------------------------------------------------------|
