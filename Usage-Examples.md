@@ -1,81 +1,147 @@
-### Creating Checkpoint
+## Creating Checkpoint
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm"`
-Removes assigned GPUs, **creates a checkpoint** and reassigns GPUs. *Note: If you have assigned a GPU using the Add-VMGpuPartitionAdapter command without specifying the instance ID (which is common), it won't have an instance ID and cannot be reassigned automatically. Use HyperPoint to add GPU adapters, as it assigns every GPU with instance ID.*
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm"`<br>
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "Nvidia GeForce RTX 4060"`
+Removes assigned GPUs, **creates a checkpoint** and reassigns GPUs.<br>
+
+*Note: If you have assigned a GPU using the Add-VMGpuPartitionAdapter command without specifying the instance ID (which is common), it won't have an instance ID and cannot be reassigned automatically. Use HyperPoint to add GPU adapters, as it assigns every GPU with instance ID.*
+
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "Nvidia GeForce RTX 4060"`<br>
+
 Removes assigned GPUs, **creates a checkpoint**, assigns all GPUs named 'NVIDIA GeForce RTX 4060' instead of the previous assigned GPUs.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "deviceid:PCI\VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1\4&17F0F7D2&0&0008"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "deviceid:PCI\VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1\4&17F0F7D2&0&0008"`<br>
+
 Removes assigned GPUs, **creates a checkpoint**, assigns GPU with the given device ID instead of the previous assigned GPUs.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "instanceid:\\?\PCI#VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1#4&17f0f7d2&0&0008#{064092b3-625e-43bf-9eb5-dc845897dd59}\GPUPARAV"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "instanceid:\\?\PCI#VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1#4&17f0f7d2&0&0008#{064092b3-625e-43bf-9eb5-dc845897dd59}\GPUPARAV"`<br>
+
 Removes assigned GPUs, **creates a checkpoint**, assigns user-defined GPU with the given instance ID instead of the previous assigned GPUs.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "radeon rx 6800 xt","order:5"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -GPU "radeon rx 6800 xt","order:5"`<br>
+
 Removes assigned GPUs, **creates a checkpoint**, assigns all GPUs named 'Radeon RX 6800 XT' and the fifth GPU in the PGPU list the instead of previous assigned GPUs.
 
+--------------------------
 
+<br>
+<br>
 
-### Listing GPUs
+## Listing GPUs
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "list-gpus"`
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "list-gpus"`<br>
+
 Shows the partitionable GPUs and assigned GPUs lists.
 
-- `PS> \Path\To\hyperpoint.ps1 -DO "list-gpus-partitionable"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -DO "list-gpus-partitionable"`<br>
+
 Shows the partitionable GPUs list.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "list-gpus-assigned"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "list-gpus-assigned"`<br>
+
 Shows the assigned GPUs list.
 
+--------------------------
 
+<br>
+<br>
 
-### Adding GPUs
+## Adding GPUs
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "radeon RX 6800 XT"`
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "radeon RX 6800 XT"`<br>
+
 Assigns all GPUs named 'Radeon RX 6800 XT' to VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add-auto"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add-auto"`<br>
+
 Automatically assigns the first suitable GPU to the VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add-all"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add-all"`<br>
+
 Assigns all GPUs in the PGPUs list to VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add-auto" -GPU "nvidia geforce rtx 4060"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add-auto" -GPU "nvidia geforce rtx 4060"`<br>
+
 If the device(s) exists, assigns all GPUs named 'NVIDIA GeForce RTX 4060'; if not, automatically assigns the first suitable GPU to the VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "nvidia geforce rtx 4060","radeon rx 6800 xt"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "nvidia geforce rtx 4060","radeon rx 6800 xt"`<br>
+
 Assigns 'NVIDIA GeForce RTX 4060' and 'Radeon RX 6800 XT' to VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "Radeon RX 6800 XT","order:4","deviceid:PCI\VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1\4&17F0F7D2&0&0008"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "Radeon RX 6800 XT","order:4","deviceid:PCI\VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1\4&17F0F7D2&0&0008"`<br>
+
 Assigns 'Radeon RX 6800 XT', the fourth GPU in the PGPU list, and the GPU with the given device ID to VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "instanceid:\\?\PCI#VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1#4&17f0f7d2&0&0008#{064092b3-625e-43bf-9eb5-dc845897dd59}\GPUPARAV"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "add" -GPU "instanceid:\\?\PCI#VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1#4&17f0f7d2&0&0008#{064092b3-625e-43bf-9eb5-dc845897dd59}\GPUPARAV"`<br>
+
 Assigns the GPU with the given instance ID to VM.
 
+--------------------------
 
+<br>
+<br>
 
 ### Removing Assigned GPUs
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "Radeon RX 6800 XT"`
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "Radeon RX 6800 XT"`<br>
+
 Removes all GPUs named "Radeon RX 6800 XT" from the VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "NVIDIA GeForce RTX 4060","order:2"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "NVIDIA GeForce RTX 4060","order:2"`<br>
+
 Removes all GPUs named "NVIDIA GeForce RTX 4060" and the second GPU in the PGPU list from VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "adapterid:Microsoft:F65D0775-1CA1-4804-9305-71F4A38BDD83\EDF7D457-23FC-4358-902A-57B31399ED19"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "adapterid:Microsoft:F65D0775-1CA1-4804-9305-71F4A38BDD83\EDF7D457-23FC-4358-902A-57B31399ED19"`<br>
+
 Removes the GPU with the given adapter ID from VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "NVIDIA GeForce RTX 4060","deviceid:PCI\VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1\4&17F0F7D2&0&0008"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "NVIDIA GeForce RTX 4060","deviceid:PCI\VEN_10DE&DEV_2206&SUBSYS_38971462&REV_A1\4&17F0F7D2&0&0008"`<br>
+
 Removes all GPUs named "NVIDIA GeForce RTX 4060" and the GPU with the given device ID from VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove-all"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove-all"`<br>
+
 Removes all GPUs from VM.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "reset"`
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "reset"`<br>
+
 Performs "remove-all" and "add-auto" processes in order.
 
-
+<br><br>
 
 ### Installing/Updating Drivers
 
