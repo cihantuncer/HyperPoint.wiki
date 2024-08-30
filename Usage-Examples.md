@@ -143,62 +143,84 @@ Performs "remove-all" and "add-auto" processes in order.
 
 <br><br>
 
-#### Installing/Updating Drivers
+## Installing/Updating Drivers
 
-### 1) **Gather driver files from the host machine. By default, `hyperpoint.ps1` places the driver packages in the 'hostdrivers' folder within the script directory.**
+1) Gather driver files from the host machine. By default, `hyperpoint.ps1` places the driver packages in the 'hostdrivers' folder within the script directory.
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "get-drivers"`
+2) Remove All Assigned GPUs from target VM (See "Removing Assigned GPUs" section) and start VM with no GPU assigned.
+
+3) Copy the `installdrivers.ps1` script and the GPU packages created by HyperPoint (as a folder or zip) to a shared folder accessible by the VM, or place them directly on the VM's storage. By default, installdrivers.ps1 retrieves driver packages from the 'hostdrivers' folder in the script directory for automatic installation. 
+
+4) Run script to install driver packages in the VM
+
+5) When installation succeed, shutdown VM.
+
+6) (Re)assign GPU(s) to VM (See "Adding GPUs" section).
+
+7) Run VM. GPU(s) should work in the VM without any problems
+
+
+<br><br>
+
+
+### Gathering Drivers
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "get-drivers"`<br>
+
 Copy all driver files used by assigned GPUs from the system to the default "Path\To\Script\hostdrivers\PROVIDER_RELEASEDATE" directory (e.g., NVIDIA_20240814, AMD_20240312).
 
-- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "get-drivers" -DEST "\\192.168.1.10\driver-repo"` -ZIP
+--------------------------
+
+- `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "get-drivers" -DEST "\\192.168.1.10\driver-repo" -ZIP` <br>
+
 Copy all driver files used by assigned GPUs from the system to the network directory as separate "PROVIDER_RELEASEDATE.zip" packages (e.g., NVIDIA_20240814.zip, AMD_20240312.zip).
 
-- `PS> \Path\To\hyperpoint.ps1 -DO "get-drivers" -GPU "Nvidia Geforce RTX 3080"`
-Copy Nvidia driver files used by RTX 3080 from the system to the "Path\To\Script\hostdrivers\NVIDIA_20240814" directory. *Note: All -GPU parameter options available.*
-
 --------------------------
 
-### 2) **Remove all assigned GPUs from target VM (See "Removing Assigned GPUs" section) and start VM with no GPU assigned.**
+- `PS> \Path\To\hyperpoint.ps1 -DO "get-drivers" -GPU "Nvidia Geforce RTX 3080"` <br>
 
---------------------------
+Copy Nvidia driver files used by RTX 3080 from the system to the "Path\To\Script\hostdrivers\NVIDIA_20240814" directory.<br>
 
-### 3) **Copy the `installdrivers.ps1` script and the GPU packages created by HyperPoint (as a folder or zip) to a shared folder accessible by the VM, or place them directly on the VM's storage. By default, installdrivers.ps1 retrieves driver packages from the 'hostdrivers' folder in the script directory for automatic installation.** 
+*Note: All -GPU parameter options available.*
 
---------------------------
+<br><br>
 
-### 4) **Run script to install driver packages in the VM**
+
+### Running installdrivers.ps1 script in the VM
+
 
 - `PS> C:\Path\To\Script\installdrivers.ps1`<br>
 
-Install all driver packages in the "C:\Path\To\Script\hostdrivers" to the system. *Note: If there is a zip and folder package with the same name, the script selects the zip and ignores the folder.*
+Install all driver packages in the "C:\Path\To\Script\hostdrivers" to the system.<br>
+
+*Note: If there is a zip and folder package with the same name, the script selects the zip and ignores the folder.*
+
+--------------------------
 
 - `PS> C:\Path\To\Script\installdrivers.ps1 -DRV "NVIDIA_20240814.zip"`<br>
 
 Install only NVIDIA_20240814.zip driver package in the "C:\Path\To\Script\hostdrivers" to the system.
 
+--------------------------
+
 - `PS> C:\Path\To\Script\installdrivers.ps1 -SRC "C:\MyDriverRepo"`<br>
 
 Install all driver packages in the "C:\MyDriverRepo" to the system.
+
+--------------------------
 
 - `PS> C:\Path\To\Script\installdrivers.ps1 -DRVSRC "C:\MyDriverRepo\AMD_202406224"`<br>
 
 Install AMD_202406224 driver package to the system.
 
+--------------------------
+
 - `PS> C:\Path\To\Script\installdrivers.ps1 -DRVSRC "C:\MyDriverRepo\NVIDIA_20240814.zip"`<br>
 
 Install NVIDIA_20240814.zip driver package to the system.
 
-- `PS> C:\Path\To\Script\installdrivers.ps1 -FORCE`
+--------------------------
+
+- `PS> C:\Path\To\Script\installdrivers.ps1 -FORCE`<br>
+
 By default, If there are any locked target driver files during overwrite operation, script lists locking processes and exits. With -FORCE parameter, script tries to stop locking processes and services; continues to install new driver files.
-
---------------------------
-
-### 5) **When installation succeed, shutdown VM.**
-
---------------------------
-
-### 6) **(Re)assign GPU(s) to VM (See "Adding GPUs" section).**
-
---------------------------
-
-### 7) **Run VM. GPU(s) should work in the VM without any problems.**.
