@@ -105,7 +105,7 @@ Assigns the GPU with the given instance ID to VM.
 <br>
 <br>
 
-### Removing Assigned GPUs
+## Removing Assigned GPUs
 
 - `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "remove" -GPU "Radeon RX 6800 XT"`<br>
 
@@ -143,9 +143,9 @@ Performs "remove-all" and "add-auto" processes in order.
 
 <br><br>
 
-### Installing/Updating Drivers
+#### Installing/Updating Drivers
 
-1) **Gather driver files from the host machine. By default, `hyperpoint.ps1` places the driver packages in the 'hostdrivers' folder within the script directory.**
+### 1) **Gather driver files from the host machine. By default, `hyperpoint.ps1` places the driver packages in the 'hostdrivers' folder within the script directory.**
 
 - `PS> \Path\To\hyperpoint.ps1 -VM "my vm" -DO "get-drivers"`
 Copy all driver files used by assigned GPUs from the system to the default "Path\To\Script\hostdrivers\PROVIDER_RELEASEDATE" directory (e.g., NVIDIA_20240814, AMD_20240312).
@@ -156,32 +156,49 @@ Copy all driver files used by assigned GPUs from the system to the network direc
 - `PS> \Path\To\hyperpoint.ps1 -DO "get-drivers" -GPU "Nvidia Geforce RTX 3080"`
 Copy Nvidia driver files used by RTX 3080 from the system to the "Path\To\Script\hostdrivers\NVIDIA_20240814" directory. *Note: All -GPU parameter options available.*
 
-2) **Remove all assigned GPUs from target VM (See "Removing Assigned GPUs" section) and start VM with no GPU assigned.**
+--------------------------
 
-3) **Copy the `installdrivers.ps1` script and the GPU packages created by HyperPoint (as a folder or zip) to a shared folder accessible by the VM, or place them directly on the VM's storage. By default, installdrivers.ps1 retrieves driver packages from the 'hostdrivers' folder in the script directory for automatic installation.** 
+### 2) **Remove all assigned GPUs from target VM (See "Removing Assigned GPUs" section) and start VM with no GPU assigned.**
 
-4) **Run script to install driver packages in the VM**
+--------------------------
 
-- `PS> C:\Path\To\Script\installdrivers.ps1`
+### 3) **Copy the `installdrivers.ps1` script and the GPU packages created by HyperPoint (as a folder or zip) to a shared folder accessible by the VM, or place them directly on the VM's storage. By default, installdrivers.ps1 retrieves driver packages from the 'hostdrivers' folder in the script directory for automatic installation.** 
+
+--------------------------
+
+### 4) **Run script to install driver packages in the VM**
+
+- `PS> C:\Path\To\Script\installdrivers.ps1`<br>
+
 Install all driver packages in the "C:\Path\To\Script\hostdrivers" to the system. *Note: If there is a zip and folder package with the same name, the script selects the zip and ignores the folder.*
 
-- `PS> C:\Path\To\Script\installdrivers.ps1 -DRV "NVIDIA_20240814.zip"`
+- `PS> C:\Path\To\Script\installdrivers.ps1 -DRV "NVIDIA_20240814.zip"`<br>
+
 Install only NVIDIA_20240814.zip driver package in the "C:\Path\To\Script\hostdrivers" to the system.
 
-- `PS> C:\Path\To\Script\installdrivers.ps1 -SRC "C:\MyDriverRepo"`
+- `PS> C:\Path\To\Script\installdrivers.ps1 -SRC "C:\MyDriverRepo"`<br>
+
 Install all driver packages in the "C:\MyDriverRepo" to the system.
 
-- `PS> C:\Path\To\Script\installdrivers.ps1 -DRVSRC "C:\MyDriverRepo\AMD_202406224"`
+- `PS> C:\Path\To\Script\installdrivers.ps1 -DRVSRC "C:\MyDriverRepo\AMD_202406224"`<br>
+
 Install AMD_202406224 driver package to the system.
 
-- `PS> C:\Path\To\Script\installdrivers.ps1 -DRVSRC "C:\MyDriverRepo\NVIDIA_20240814.zip"`
+- `PS> C:\Path\To\Script\installdrivers.ps1 -DRVSRC "C:\MyDriverRepo\NVIDIA_20240814.zip"`<br>
+
 Install NVIDIA_20240814.zip driver package to the system.
 
 - `PS> C:\Path\To\Script\installdrivers.ps1 -FORCE`
 By default, If there are any locked target driver files during overwrite operation, script lists locking processes and exits. With -FORCE parameter, script tries to stop locking processes and services; continues to install new driver files.
 
-5) **When installation succeed, shutdown VM.**
+--------------------------
 
-6) **(Re)assign GPU(s) to VM (See "Adding GPUs" section).**
+### 5) **When installation succeed, shutdown VM.**
 
-7) **Run VM. GPU(s) should work in the VM without any problems.**.
+--------------------------
+
+### 6) **(Re)assign GPU(s) to VM (See "Adding GPUs" section).**
+
+--------------------------
+
+### 7) **Run VM. GPU(s) should work in the VM without any problems.**.
