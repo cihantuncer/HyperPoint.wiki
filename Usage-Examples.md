@@ -186,7 +186,7 @@ Copy Nvidia driver files used by RTX 3080 from the system to the "Path\To\Script
 <br><br>
 
 
-### Running installdrivers.ps1 script in the VM
+### Running Installer Script in The VM
 
 
 - `PS> C:\Path\To\Script\installdrivers.ps1`<br>
