@@ -1,9 +1,3 @@
-## Usage Examples
-
-
-
-## Usage Examples
-
 ### Creating Checkpoint
 
 - `PS> \Path\To\hyperpoint.ps1 -VM "my vm"`
